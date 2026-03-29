@@ -1,0 +1,14 @@
+services:
+    navidrome:
+        image: deluan/navidrome:latest
+        container_name: navigrome
+        ports:
+            - "4533:4533"
+        restart: unless-stopped
+        volumes:
+            - "navidrome_data:/data"
+            - "~/media/music:/music:ro"
+
+volumes:
+    navidrome_data:
+        name: navidrome_data

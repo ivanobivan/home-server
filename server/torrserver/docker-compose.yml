@@ -1,0 +1,13 @@
+services:
+    torrserver:
+        image: ksey/torrserver
+        container_name: torrserver
+        ports:
+            - "8090:8090"
+        volumes:
+            - torrserver_data:/TS/db
+        restart: unless-stopped
+
+volumes:
+    torrserver_data:
+        name: torrserver_data

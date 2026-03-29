@@ -1,0 +1,11 @@
+services:
+    express:
+        image: node:22
+        container_name: express
+        working_dir: /app
+        volumes:
+            - .:/app
+        command: sh -c "npm i && npm start"
+        ports:
+            - "4200:4200"
+        restart: unless-stopped

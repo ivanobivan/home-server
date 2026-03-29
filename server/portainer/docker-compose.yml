@@ -1,0 +1,39 @@
+services:
+    portainer:
+        image: portainer/portainer-ce:latest
+        container_name: portainer
+        ports:
+            - "9000:9000"
+        volumes:
+            - /var/run/docker.sock:/var/run/docker.sock
+            - portainer_data:/data
+        restart: unless-stopped
+        networks:
+            - web
+
+    portanexus:
+        image: tiagorvmartins/portanexus-web:v0.3.0
+        container_name: portanexus
+        ports:
+            - 8080:80
+        restart: unless-stopped
+        networks:
+            - web
+
+    nginx:
+        image: nginx:latest
+        container_name: portainer-nginx
+        ports:
+            - "8181:80"
+        volumes:
+            - ./nginx.conf:/etc/nginx/nginx.conf:ro
+        restart: unless-stopped
+        networks:
+            - web
+
+volumes:
+    portainer_data:
+        name: portainer_data
+
+networks:
+    web:

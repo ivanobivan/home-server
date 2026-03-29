@@ -1,0 +1,36 @@
+.container {
+    display: grid;
+    gap: 1rem;
+}
+
+.link {
+    cursor: pointer;
+    padding: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: black;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.link > .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.link > .title {
+    font-size: 1rem;
+}
+
+.link:hover {
+    transition: box-shadow 0.2s;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.link:active {
+    box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.2);
+}
